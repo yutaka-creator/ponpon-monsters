@@ -1,4 +1,4 @@
-export const VERSION='1.1.49.24';
+export const VERSION='1.1.49.46';
 export const screens=['welcome','scoop','game','golf','tower','race','adventure','invader','pinball','climb','escape','town','myroom','travel','collection','museum','theater','votes','visits','events','records','guide','account','detective','playhub','pontalk','ponnews','ponalbum','ponbank'];
 export function makeReport({screen,environment={},events=[],comment='',kind='bug',now=new Date()}={}){
  const allowed=['browser','os','viewport','pixelRatio','touch','online'];

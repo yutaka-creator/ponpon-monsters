@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {createArcade,arcadeDifficulty,advanceArcade,ENDINGS} from '../js/battle-arcade.js';
+for(let i=0;i<10;i++){const a=createArcade(i);assert.equal(new Set(a.opponents).size,10);assert.equal(a.opponents[9],i);assert.equal(advanceArcade(a,1),'retry');assert.equal(advanceArcade(a,'draw'),'retry');assert.equal(a.stage,0);for(let j=0;j<9;j++)assert.equal(advanceArcade(a,0),'next');assert.equal(advanceArcade(a,0),'clear');assert.equal(a.cleared,true);assert.ok(ENDINGS[i]);}assert.deepEqual(Array.from({length:10},(_,i)=>arcadeDifficulty(i)),[0,0,1,1,1,2,2,2,3,4]);console.log('arcade passed');

@@ -1,13 +1,13 @@
-import {gameClock} from "./pause-clock.js?v=114924";
+import {gameClock} from "./pause-clock.js?v=114946";
 const {requestAnimationFrame}=gameClock("golf");
-import {lineFor} from "./line-library.js?v=114924";
-import {renderGolfRecords,unlockGolfMonster} from './golf-records.js?v=114924';
-import {finishGolf} from './golf-rewards.js?v=114924';
-import {abilities,launch} from './golf-abilities.js?v=114924';
-import {courses} from './golf-data.js?v=114924';
-import {step,R,W,H} from './golf-physics.js?v=114924';
-import {getCounts} from './collection.js?v=114924';
-import {profiles} from './profiles.js?v=114924';
+import {lineFor} from "./line-library.js?v=114946";
+import {renderGolfRecords,unlockGolfMonster} from './golf-records.js?v=114946';
+import {finishGolf} from './golf-rewards.js?v=114946';
+import {abilities,launch} from './golf-abilities.js?v=114946';
+import {courses} from './golf-data.js?v=114946';
+import {step,R,W,H} from './golf-physics.js?v=114946';
+import {getCounts} from './collection.js?v=114946';
+import {profiles} from './profiles.js?v=114946';
 export function initGolf(){
  const $=id=>document.getElementById(id),canvas=$('golf-canvas'),ctx=canvas.getContext('2d');let course,b,strokes,moving,done,drag=null,origin,img=new Image(),last=0,used=false;
  const ability=()=>abilities[+$ ('golf-monster').value]??abilities[3];

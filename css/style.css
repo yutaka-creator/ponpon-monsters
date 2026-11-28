@@ -61,3 +61,8 @@
 #common-pause{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:90;min-height:44px;background:#fffaf0;color:#365b48;border:1px solid #365b48;border-radius:10px}#common-pause[hidden],#pause-restart[hidden]{display:none!important}#pause-dialog{max-width:min(320px,90vw);border:1px solid #d9cbb4;border-radius:16px;padding:20px;background:#fffaf0;color:#403b32}#pause-dialog button{display:block;width:100%;min-height:44px;margin:8px 0}#pause-dialog::backdrop{background:#0008}
 
 #vote-grid article{border:2px solid #d9cbb4;background:#fffaf0;color:#403b32;border-radius:12px;text-align:center}#vote-grid article>small{background:#365b48;color:white;padding:5px 10px;border-radius:6px}#vote-grid article button{width:100%;min-height:44px}#vote-reaction{position:sticky;top:0;z-index:2;background:#fffaf0;color:#365b48;padding:8px;border-radius:8px}#vote-reaction:empty{display:none}
+
+/* Restart actions live in the pause menu, away from play controls. */
+#cl-reset,#pb-reset,#esc-reset,#fw-reset,#g3-reset,#golf-reset{display:none!important}
+#pause-restart{margin-top:20px!important;border:1px solid #a66b54;color:#87452f;background:#fff7ef}
+#tube-reset,#pachi-reset{margin-inline-start:auto;border:1px solid #a66b54}

@@ -11,4 +11,4 @@ export const abilities=[
  {name:'じっくりショット',description:'速度を抑え、早めに止まる',power:.78,friction:1.3},
  {name:'美容反射',description:'壁での反射時に速度を保つ',bounce:.95}
 ];
-export function launch(b,c,dx,dy,a,used){const len=Math.hypot(dx,dy);if(len<5)return false;const speed=Math.min(760,len*6)*(a.power??1);b.vx=dx/len*speed;b.vy=dy/len*speed;b.jump=!!a.jump&&!used;b.warped=false;if(a.warp&&!used){for(let i=0;i<a.warp;i++){const x=b.x+dx/len,y=b.y+dy/len;if(x<13||x>627||y<13||y>427||[...c.walls,...c.water].some(r=>x>=r[0]-13&&x<=r[0]+r[2]+13&&y>=r[1]-13&&y<=r[1]+r[3]+13))break;b.x=x;b.y=y;b.warped=true;}}return true;}
+export function launch(b,c,dx,dy,a,used){const len=Math.hypot(dx,dy);if(len<5)return false;const speed=Math.min(760,len*6)*(a.power??1);b.slowTime=0;b.rollTime=0;b.vx=dx/len*speed;b.vy=dy/len*speed;b.jump=!!a.jump&&!used;b.warped=false;if(a.warp&&!used){for(let i=0;i<a.warp;i++){const x=b.x+dx/len,y=b.y+dy/len;if(x<13||x>627||y<13||y>427||[...c.walls,...c.water].some(r=>x>=r[0]-13&&x<=r[0]+r[2]+13&&y>=r[1]-13&&y<=r[1]+r[3]+13))break;b.x=x;b.y=y;b.warped=true;}}return true;}

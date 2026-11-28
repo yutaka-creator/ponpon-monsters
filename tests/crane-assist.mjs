@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {captureRadius,slipRadius,holdRadius,slipDelay} from '../js/crane-assist.js?v=114924';
+import {captureRadius,slipRadius,holdRadius,slipDelay} from '../js/crane-assist.js?v=114946';
 for(const p of [.216,.3,.7,1,1.5,2]){
  for(const b of [30,70,100]){
  assert(captureRadius(b,p)>.45+.42*b/100+.15*Math.max(0,p-1));

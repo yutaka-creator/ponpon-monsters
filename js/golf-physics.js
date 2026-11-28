@@ -12,5 +12,9 @@ export function step(b,c,dt,a={},rules={}){
  const wet=c.water.some(r=>inside(b.x,b.y,r));if(wet&&!a.float)return 'water';
  const speed=Math.hypot(b.vx,b.vy);if(Math.hypot(b.x-c.hole[0],b.y-c.hole[1])<(rules.cupRadius??25)&&speed<(rules.cupSpeed??320))return 'hole';
  const friction=Math.exp(-(c.sand.some(r=>inside(b.x,b.y,r))?4.5:wet?2.1:1.05)*(a.friction??1)*(c.friction??1)*dt);b.vx*=friction;b.vy*=friction;
- if(Math.hypot(b.vx,b.vy)<8){b.vx=b.vy=0;return 'stop';}return 'moving';
+ const remaining=Math.hypot(b.vx,b.vy);
+ // Stop sustained creeping or a shot that never settles under course currents.
+ b.slowTime=remaining<35?(b.slowTime??0)+dt:0;
+ b.rollTime=(b.rollTime??0)+dt;
+ if(remaining<8||b.slowTime>=0.65||b.rollTime>=12){b.vx=b.vy=0;return 'stop';}return 'moving';
 }
