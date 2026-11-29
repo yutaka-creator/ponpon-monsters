@@ -1,0 +1,3 @@
+export const chips=[['power','パワーチップ','通常弾ダメージ＋1'],['speed','スピードチップ','移動速度＋15%'],['heart','ハートチップ','最大ライフ＋1'],['energy','エネルギーチップ','命中ゲージ＋2%'],['luck','ラッキーチップ','アイテム出現率＋10ポイント'],['rapid','ラピッドチップ','発射間隔15%短縮']];
+export function normalizeChips(v){return Array.isArray(v)?[...new Set(v.filter(x=>chips.some(c=>c[0]===x)))].slice(0,3):[];}
+export function equip(base,v){const a={...base,shotBonus:0,chargeBonus:0};for(const k of normalizeChips(v)){if(k==='power')a.shotBonus=1;if(k==='speed')a.speed*=1.15;if(k==='heart')a.hp++;if(k==='energy')a.chargeBonus=2;if(k==='luck')a.drop=Math.min(1,a.drop+.1);if(k==='rapid')a.rate*=.85;}return a;}

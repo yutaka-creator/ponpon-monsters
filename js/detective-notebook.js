@@ -1,0 +1,2 @@
+export function evidenceEntries(c,seen=[]){return c.clues.map((x,i)=>seen.includes(x.id)?{id:x.id,number:i+1,found:true,name:x.name,text:x.text}:{id:x.id,number:i+1,found:false,name:'？？？',text:'まだ発見していない証拠です。'});}
+export function toggleEvidenceMark(marks,id,entries){const valid=entries.filter(x=>x.found).map(x=>x.id);const clean=Array.isArray(marks)?[...new Set(marks.filter(x=>valid.includes(x)))]:[];return !valid.includes(id)?clean:clean.includes(id)?clean.filter(x=>x!==id):[...clean,id];}

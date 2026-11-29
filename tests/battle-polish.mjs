@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {createBattle,step} from '../js/battle-engine.js?v=114946';
-import {createCPU} from '../js/battle-cpu.js?v=114946';
+import {createBattle,step} from '../js/battle-engine.js?v=115407';
+import {createCPU} from '../js/battle-cpu.js?v=115407';
 let s=createBattle();s.fighters[0].x=550;s.fighters[1].blush=95;step(s,[{throw:true},{}],.01);assert.equal(s.finish.kind,'throw');
 s=createBattle();s.fighters[1].blush=99;s.fighters[1].guard=true;s.fighters[1].guardAge=1;s.words=[{owner:0,x:610,y:40,v:0,beam:true}];step(s,[{},{guard:true}],.01);assert.equal(s.finish.kind,'special');
 s=createBattle();s.words=[{owner:0,x:580,y:40,v:420,delay:.3}];assert.equal(createCPU(4,()=>0)(s,.01).guard,undefined);

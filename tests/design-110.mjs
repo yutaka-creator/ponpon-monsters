@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const h=readFileSync('index.html','utf8');
-assert(h.includes('css/design-110.css?v=114946'));
-assert(h.includes('VER. 1.1.49.46'));
+assert(h.includes('css/design-110.css?v=115407'));
+assert(h.includes('VER. 1.1.54.7'));
 assert(h.indexOf('class="welcome-hero"')<h.indexOf('id="quick-play"'));
 const css=readFileSync('css/design-110.css','utf8');
 assert(css.includes('prefers-reduced-motion'));

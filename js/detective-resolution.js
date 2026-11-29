@@ -1,0 +1,1 @@
+export function resolutionSteps(c,reflection,followups){return [{label:'調査の振り返り',text:reflection},...[c.proof,c.secondProof].filter(Boolean).map(id=>c.clues.find(x=>x.id===id)).filter(Boolean).map(x=>({label:'決め手の証拠',name:x.name,text:x.text})),...followups.map(x=>({label:'追加証言',text:x.reply})),{label:'事件の真相',text:c.ending}];}

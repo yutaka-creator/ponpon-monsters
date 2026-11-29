@@ -99,3 +99,11 @@ body[data-screen=welcome] #welcome{background:transparent;border:0;box-shadow:no
 .talk-footer{display:flex;flex-direction:column;gap:4px}
 .talk-footer .talk-choice{margin:0}
 .talk-latest{background:white;color:#344e60;border:1px solid #b6cbd5;border-radius:10px;width:100%}
+/* Calm home: custom wallpapers always take precedence. */
+#pon-phone[data-wallpaper-theme=sky][data-wallpaper-photo=none][data-day-period=morning]{background-color:#e6f0f6}
+#pon-phone[data-wallpaper-theme=sky][data-wallpaper-photo=none][data-day-period=day]{background-color:#dcecf5}
+#pon-phone[data-wallpaper-theme=sky][data-wallpaper-photo=none][data-day-period=night]{background-color:#dce4f0}
+#pon-phone .phone-widget{box-shadow:none;border:1px solid #d9e5ec;border-radius:16px}
+#phone-daily-line{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#pon-phone .case-notices{margin-bottom:0;padding:6px 10px;font-size:12px;box-shadow:none}
+#case-notice-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b64c53;vertical-align:middle}

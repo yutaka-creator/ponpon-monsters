@@ -1,0 +1,5 @@
+const specs=[['ロイヤルシャワー','clear'],['未来タイムストップ','freeze'],['レインボーシャワー','rainbow'],['地球まるごとビーム','wide'],['スパイシーラッシュ','rapid'],['ハートストーム','storm'],['リソースチャージ','heal'],['のんびりバリア','shield'],['お茶の時間','slow'],['美容レーザー','beam']];
+export function specialFor(id){const [name,kind]=specs[id]||specs[3];return {name,kind};}
+export function charge(s,n=5){s.gauge=Math.min(100,s.gauge+n);}
+export function activate(s){if(s.over||!Number.isFinite(s.gauge)||s.gauge<100||s.specialTime>0)return false;s.gauge=0;s.specialTime=3;s.specialPulse=0;const k=s.special.kind;if(k==='clear')s.enemyShots=[];if(k==='heal')s.hp=Math.min(s.ability.hp,s.hp+1);if(k==='shield')s.inv=Math.max(s.inv,3);return true;}
+export function specialTick(s,dt,damage){if(s.specialTime<=0)return;s.specialTime=Math.max(0,s.specialTime-dt);s.specialPulse-=dt;if(s.specialPulse>0)return;s.specialPulse=.25;const k=s.special.kind;if(k==='clear')s.enemyShots=[];for(const e of s.enemies){const dx=Math.abs(e.x-s.x);if(k==='beam'&&dx<38)damage(e,3);if(k==='wide'&&dx<95)damage(e,2);if(k==='storm')damage(e,1);if(k==='rainbow'&&dx<35+(365-e.y)*.55)damage(e,1);}if(k==='rapid')s.cool=Math.min(s.cool,.04);}

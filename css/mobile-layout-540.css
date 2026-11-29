@@ -1,0 +1,25 @@
+/* Last-layer viewport safeguards; preserve game input and existing navigation. */
+@media (max-width:900px) and (pointer:coarse){
+  dialog[open]{box-sizing:border-box;max-width:calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)))!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)))!important;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;overflow-wrap:anywhere}
+  dialog[open] button{min-height:44px;white-space:normal;touch-action:manipulation}
+  .pon-result{max-width:100%;overflow-wrap:anywhere}.pon-result button{min-height:44px}
+  #pon-phone,.phone-widget,.phone-widget div,.featured-copy{min-width:0;overflow-wrap:anywhere}
+  #detective :is(.dt-choice-grid,.dt-note-card,.dt-contradiction){min-width:0;overflow-wrap:anywhere}
+  #detective .dt-contradiction p{line-height:1.65}
+  #invader .iv-controls{gap:4px;flex-shrink:0}
+  #invader #iv-special{flex-shrink:0}
+}
+@media (max-width:900px) and (pointer:coarse) and (orientation:portrait) and (max-height:740px){
+  #pon-phone{padding:8px;gap:4px}.phone-widget{padding:6px 9px;gap:8px}.phone-grid .phone-app{min-height:54px}.phone-icon{width:40px}
+  #invader.iv-playing #iv-view{width:min(100%,320px,38dvh);max-height:48dvh;min-height:0!important}
+  #invader .iv-controls button{min-height:48px!important}
+  #invader .iv-controls{margin:3px auto}
+  #invader #iv-hud,#invader #iv-power{margin:2px 0}
+  #invader:not([hidden]){overflow-y:auto!important}
+}
+@media (orientation:landscape) and (max-height:420px){
+  body:has(#arena) main{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+  body:has(#arena) .controls{gap:4px}
+  body:has(#arena) .controls .dpad,body:has(#arena) .controls .actionpad{gap:2px}
+  body:has(#arena) main.playing #arena{min-height:0;flex:1 1 0}
+}

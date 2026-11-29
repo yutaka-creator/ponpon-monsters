@@ -40,3 +40,14 @@ body[data-screen=detective] #feedback-open{display:none!important}
 
 #detective .dt-case-picker{position:fixed;inset:0;margin:auto;width:min(94vw,600px);max-height:85dvh;box-sizing:border-box;overflow:auto;background:#f7fbfc;color:#344e60;border:1px solid #d6e3e9;border-radius:16px;padding:16px;overscroll-behavior:contain}
 #detective .dt-case-picker[open]{max-height:85dvh;display:block!important}#detective .dt-case-picker::backdrop{background:#20364599}#detective .dt-case-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}#detective .dt-episodes{max-height:none;overflow:visible}#detective .dt-episode{min-height:60px}#detective #dt-case-title{flex:none;min-height:44px;white-space:normal}#detective #dt-resume{min-height:44px;background:#327c80;color:white}
+
+#detective .dt-scene{position:relative;display:block;height:clamp(150px,28vh,230px);min-height:150px;padding:0;overflow:hidden;background-size:100% 100%}
+#detective .dt-scene button{position:absolute;transform:translate(-50%,-50%);width:30%;min-height:44px;padding:4px;font-size:12px;box-shadow:0 2px 5px #0002;background:#fffdf5;color:#30463c}
+#detective .dt-scene button.dt-discovered{background:#e1eee3;border-color:#63866c}
+#dt-list .dt-interview{grid-column:1/-1;display:grid;gap:8px;padding:10px;border:1px solid #c9d8e3;border-radius:12px;background:#f3f8fc;color:#30485a}#dt-list .dt-interview button,#dt-list .dt-interview select{width:100%;min-height:42px;white-space:normal}
+
+.dt-contradiction{display:grid;gap:.5rem;min-width:0;grid-column:1/-1}.dt-contradiction p{margin:0;padding:.7rem;border:1px solid #aabfce;border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* Keep investigation controls readable on narrow phones. */
+#detective .dt-choice-grid button,#detective .dt-note-card button,#detective .dt-contradiction button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#detective .dt-note-card,#detective .dt-choice-grid>*{min-width:0;overflow-wrap:anywhere}

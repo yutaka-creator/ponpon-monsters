@@ -12,7 +12,7 @@ export function bindHold(buttons,attr,set,{win=window,doc=document}={}){
  for(const type of ['pointerup','pointercancel'])win.addEventListener(type,e=>end('p'+e.pointerId),true);
  win.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)end('p'+e.pointerId);},true);
  for(const type of ['touchend','touchcancel'])win.addEventListener(type,e=>{for(const t of e.changedTouches)end('t'+t.identifier);},true);
- for(const type of ['blur','pagehide'])win.addEventListener(type,clear);
- for(const type of ['visibilitychange','ponpon:tab'])doc.addEventListener(type,clear);
+ for(const type of ['blur','pagehide','orientationchange'])win.addEventListener(type,clear);
+ for(const type of ['visibilitychange','ponpon:tab','ponpon:pause'])doc.addEventListener(type,clear);
  return {clear};
 }

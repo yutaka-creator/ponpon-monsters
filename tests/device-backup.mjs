@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+const m=new Map();globalThis.localStorage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};globalThis.document={dispatchEvent(){}};
+const d=await import('../js/device-backup.js?v=115407');const s=await import('../js/save-store.js?v=115407');const k='ponpon-battle-clear-0';m.set(k,'1');m.set('ponpon-auth-v1','secret');const b=d.exportDevice();assert(!JSON.stringify(b).includes('secret'));m.delete(k);d.importDevice(b);assert.equal(m.get(k),'1');d.recoverDevice();assert(!m.has(k));assert.throws(()=>d.importDevice({...b,device:{'ponpon-auth-v1':'1'}}));assert.throws(()=>d.importDevice({...b,version:2}));s.setOwner('other');assert.throws(()=>d.recoverDevice());console.log('device backup passed');

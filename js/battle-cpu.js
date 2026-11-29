@@ -1,2 +1,21 @@
+import {SUPERS} from './battle-super.js?v=115407';
 export const CPU_LEVELS=[{interval:.55,defense:.12,throwRate:.1,special:.35},{interval:.32,defense:.35,throwRate:.35,special:.65},{interval:.19,defense:.6,throwRate:.65,special:.85},{interval:.11,defense:.8,throwRate:.85,special:.95},{interval:.06,defense:.98,throwRate:1,special:1}];
-export function createCPU(level=1,random=Math.random){const p=CPU_LEVELS[level]||CPU_LEVELS[1];let wait=0,action={};return (s,dt)=>{wait-=dt;if(wait>0)return action;wait=p.interval;const [a,b]=s.fighters,d=Math.abs(a.x-b.x),dir=a.x>b.x?'right':'left',away=dir==='right'?'left':'right';const threat=s.words.some(w=>w.owner===0&&!w.delay&&!w.hit&&(w.x-b.x)*w.v<0&&Math.abs(w.x-b.x)<Math.abs(w.v)*(p.interval+.12)+36&&Math.abs(w.y-b.y-40)<(w.wide?85:42));action={};if(threat&&random()<p.defense){action=level>=2&&random()<.35?{jump:true}:{guard:true};}else if(d<85&&a.guard&&random()<p.throwRate){action={throw:true};}else if(b.meter>=100&&random()<p.special&&(b.profile.id===8?b.blush>=25:b.profile.id===5?d<110:b.profile.id===6?threat:!a.guard)){action={special:true};}else if(b.profile.id===5&&d>=85){action={[dir]:true};}else if(d>230||a.guard&&level>=2&&d>=85){action={[dir]:true,attack:!a.guard};}else if(d<75&&!a.guard&&level>=2&&random()<.35){action={[away]:true,attack:true};}else{action={attack:random()<.45+level*.12};}return action;};}
+// Preferred spacing, aggression, defensive bias, throw bias, advanced move bias.
+export const CPU_STYLES=[
+ [82,.65,1.25,.8,.7],[95,.8,.85,.8,1.1],[115,.65,.9,.6,1.2],[85,1.15,.8,.8,1.2],[65,1.3,.65,.8,1],[55,1, .8,1.6,1],[85,.7,1.3,.8,1.2],[65,1.05,.75,.8,.8],[85,.65,1.4,.7,1.1],[95,1,1,1,1]
+].map(([distance,attack,defense,throwBias,advanced])=>({distance,attack,defense,throwBias,advanced}));
+const chance=(random,p)=>random()<Math.min(1,p);
+export function createCPU(level=1,random=Math.random){level=CPU_LEVELS[level]?level:1;const p=CPU_LEVELS[level];let wait=0,action={};return (s,dt)=>{wait-=dt;if(wait>0)return action;wait=p.interval;const [a,b]=s.fighters,id=b.profile.id,style=CPU_STYLES[id],d=Math.abs(a.x-b.x),dir=a.x>b.x?'right':'left',away=dir==='right'?'left':'right',height=Math.abs(a.y-b.y);const threat=(d<=a.profile.normalRange&&a.cool>0&&a.cool<=a.profile.normalCooldown&&height<42)||s.words.some(w=>w.owner===0&&!w.melee&&!w.delay&&!w.hit&&(w.x-b.x)*w.v<0&&Math.abs(w.x-b.x)<Math.abs(w.v)*(p.interval+.12)+36&&Math.abs(w.y-b.y-40)<(w.wide?85:42));const ready=b.cool<=0&&!b.landLock, u=SUPERS[id];action={};
+// Healing and counter specialists may use their meter defensively.
+if(ready&&b.meter>=100&&id===8&&b.blush>=25&&chance(random,p.special)){action={special:true,...(level>=2&&b.blush>=45?{down:true}:{})};}
+else if(ready&&b.meter>=100&&id===6&&threat&&chance(random,p.special)){action={special:true,...(level>=2?{down:true}:{})};}
+else if(threat&&chance(random,p.defense*style.defense)){action=level>=2&&id!==0&&id!==8&&chance(random,.35)?{jump:true}:{guard:true};}
+else if(d<85&&height<35&&(a.guard||id===5)&&chance(random,p.throwRate*style.throwBias)){action={throw:true};}
+else if(ready&&b.meter>=100&&id!==8&&id!==6&&chance(random,p.special)&&(id===5?d<100:!a.guard)){const superOK=level>=2&&u.range>=d&&height<85&&chance(random,.55*style.advanced);action={special:true,...(superOK?{down:true}:{})};}
+else if(id===2&&b.meter>=100&&d<180&&!a.guard){action={[away]:true};}
+else if(d>style.distance||a.guard&&level>=2&&d>=85){action={[dir]:true};}
+else if(level>=2&&ready&&id===3&&height<42&&!a.guard&&chance(random,.45)){action={attack:true,down:true};}
+else if(level>=2&&id===1&&d<80&&chance(random,.3)){action={[away]:true};}
+else if(level>=2&&id===7&&chance(random,.2)){action={jump:true,attack:true};}
+else if(d<75&&!a.guard&&level>=2&&id!==4&&id!==5&&chance(random,.35)){action={[away]:true,attack:true};}
+else{action={attack:chance(random,(.45+level*.12)*style.attack)};}return action;};}

@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {coverCrop,frameLayout,paintPhoto} from '../js/pon-camera-capture.js';
+assert.deepEqual(coverCrop(1920,1080,540,1080),[690,0,540,1080]);assert.deepEqual(coverCrop(1080,1920,1080,540),[0,690,1080,540]);assert.deepEqual(frameLayout(1000,1200,'none'),{pad:0,width:1000,height:1200});assert.deepEqual(frameLayout(1000,1200,'polaroid'),{pad:55,width:1110,height:1435});
+for(const frame of ['none','polaroid','brand','date']){const calls=[];const ctx=new Proxy({}, {get:(_,k)=>(...a)=>calls.push([k,...a])});paintPhoto(ctx,{videoWidth:1920,videoHeight:1080},{naturalWidth:100,naturalHeight:200},{x:.5,y:.5,size:.4},1000,1000,true,frame,'2026/11/29');assert.equal(calls.filter(c=>c[0]==='drawImage').length,2);assert(calls.some(c=>c[0]==='scale'&&c[1]===-1));assert.equal(calls.filter(c=>c[0]==='fillText').length,frame==='none'?0:1);}
+console.log('capture geometry and four frames passed');

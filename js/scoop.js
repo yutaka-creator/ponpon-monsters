@@ -1,4 +1,4 @@
-import {startRound,remaining,scoop} from './scoop-model.js?v=114946';
+import {startRound,remaining,scoop} from './scoop-model.js?v=115407';
 const $=id=>document.getElementById(id), key='ponpon.scoop.best.v1';let best=0,round=null,frame=0;
 try{best=Math.max(0,Number(localStorage.getItem(key))||0)}catch{}
 const render=()=>{$('scoop-best').textContent=best;$('scoop-count').textContent=round?.count||0;$('scoop-score').textContent=round?.score||0;};

@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {createBattle} from '../js/battle-engine.js';import {LESSONS,setupLesson,checkLesson,loadDojo,saveDojo} from '../js/battle-dojo.js';
+assert.equal(LESSONS.length,10);for(let i=0;i<10;i++){const s=createBattle([9,8]),l=setupLesson(s,i);assert.equal(checkLesson(s,l,340),false);if(i===0){l.left=l.right=l.jump=true;}else if(i===8)s.superEvent={serial:1};else if(i===9)s.fighters[1].blush=100;else s.challengeStats[['','normal','guard','throw','counter','special','launch','air'][i]]=1;assert.equal(checkLesson(s,l,340),true);}
+let data;const storage={getItem:()=>data,setItem:(k,v)=>data=v};saveDojo(storage,[0,9,9,12]);assert.deepEqual(loadDojo(storage),[0,9]);console.log('dojo: 10 lesson predicates and storage passed');

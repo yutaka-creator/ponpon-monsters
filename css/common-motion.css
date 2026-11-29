@@ -1,0 +1,14 @@
+/* Menu-only motion: never transform game controls or canvases. */
+@keyframes pon-screen-in{from{opacity:.65}to{opacity:1}}
+@keyframes pon-dialog-in{from{opacity:0;scale:.98}to{opacity:1;scale:1}}
+@keyframes pon-tab-in{from{scale:.92}to{scale:1}}
+.pon-screen-enter{animation:pon-screen-in 180ms ease-out both}
+:where(#main-menu,#bottom-nav,#welcome,#playhub,#ponstyle) :where(button,a.featured-card,a.hub-tile){transition:scale 100ms ease-out}
+:where(#main-menu,#bottom-nav,#welcome,#playhub,#ponstyle) :where(button:not(:disabled),a.featured-card,a.hub-tile):active{scale:.97}
+:where(#playhub) :where(.featured-card,.hub-tile){transition:scale 150ms ease-out}
+#bottom-nav button[aria-current="page"] svg{animation:pon-tab-in 150ms ease-out}
+dialog[open]{animation:pon-dialog-in 200ms ease-out}
+html[data-pon-motion="reduce"] :is(.pon-screen-enter,dialog[open],#bottom-nav button svg){animation:none!important}
+html[data-pon-motion="reduce"] :where(#main-menu,#bottom-nav,#welcome,#playhub,#ponstyle) :where(button,a){transition:none!important;scale:1!important}
+@media(prefers-reduced-motion:reduce){.pon-screen-enter,dialog[open],#bottom-nav button svg{animation:none!important}:where(#main-menu,#bottom-nav,#welcome,#playhub,#ponstyle) :where(button,a){transition:none!important;scale:1!important}}
+.hero-notice{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;pointer-events:none;background:#edf7ff;color:#25445d;border:1px solid #9cc8e0;border-radius:18px;padding:12px 24px;box-shadow:0 5px 18px #24435b22;font-weight:700;white-space:nowrap}.hero-pop{animation:hero-pop .24s ease-out}@keyframes hero-pop{from{opacity:0;transform:translateX(-50%) scale(.96)}to{opacity:1;transform:translateX(-50%) scale(1)}}@media(prefers-reduced-motion:reduce){.hero-pop{animation:none}}[data-pon-motion=reduce] .hero-pop{animation:none}

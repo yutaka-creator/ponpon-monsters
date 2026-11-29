@@ -12,3 +12,7 @@
 #invader #iv-selected{display:flex;align-items:center;text-align:left;gap:12px;width:100%;max-width:420px;padding:8px 12px;border:2px solid #327c80;border-radius:14px;background:#e2f1ef;color:#234b52;box-sizing:border-box;}
 #iv-selected-photo img{width:54px;height:54px;object-fit:contain;display:block;}
 #iv-selected #iv-ability{margin:3px 0 0;font-size:12px;}
+
+#iv-special{min-height:44px;width:min(100%,420px);margin:2px auto;background:#315a83;color:white}#iv-special:disabled{opacity:.65}#invader.iv-playing #iv-view{width:min(100%,360px,43dvh);max-height:54dvh}
+
+#iv-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#iv-chips button{min-height:44px;white-space:normal;font-size:12px}#iv-chips button[aria-pressed=true]{background:#dceef8;color:#17394f;border:2px solid #79a9c5}#invader.iv-playing #iv-loadout{display:none}

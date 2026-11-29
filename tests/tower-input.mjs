@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {pointerTarget,HANDLE_OFFSET} from '../js/tower-input.js?v=114946';
+import {pointerTarget,HANDLE_OFFSET} from '../js/tower-input.js?v=115407';
 const b={left:10,top:20,width:160,height:260};
 assert.deepEqual(pointerTarget({clientX:90,clientY:150},b,30),{x:160,y:260+HANDLE_OFFSET});
 assert.equal(pointerTarget({clientX:0,clientY:150},b,30).x,30);

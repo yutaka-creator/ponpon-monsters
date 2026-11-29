@@ -1,0 +1,2 @@
+export const sceneAreas={kitchen:['調理台','棚','窓辺','床','テーブル','収納'],garden:['花壇','ベンチ','木のそば','小道','広場','入口'],workshop:['作業台','道具棚','窓辺','床','机','収納'],office:['机','本棚','窓辺','床','テーブル','入口']};
+export function exploration(c,setting,seen=[]){const areas=sceneAreas[setting]||sceneAreas.office;return c.clues.map((clue,i)=>({id:clue.id,area:areas[i%areas.length],found:seen.includes(clue.id),x:17+(i%3)*33,y:27+Math.floor(i/3)*40}));}

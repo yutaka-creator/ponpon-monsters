@@ -66,3 +66,4 @@
 #cl-reset,#pb-reset,#esc-reset,#fw-reset,#g3-reset,#golf-reset{display:none!important}
 #pause-restart{margin-top:20px!important;border:1px solid #a66b54;color:#87452f;background:#fff7ef}
 #tube-reset,#pachi-reset{margin-inline-start:auto;border:1px solid #a66b54}
+.audio-settings{display:grid;gap:.5rem;min-width:0;border:1px solid #cbd5e1;border-radius:12px;padding:.65rem}.audio-settings label{display:block}.audio-settings input[type=range]{display:block;width:100%}

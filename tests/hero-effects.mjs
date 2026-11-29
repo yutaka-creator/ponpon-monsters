@@ -1,0 +1,1 @@
+import assert from 'node:assert/strict';import {rays} from '../js/hero-effects.js';let lines=0;const ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},moveTo(){},lineTo(){lines++},stroke(){}};rays(ctx,800,100,105,'white',true);assert.equal(lines,0);rays(ctx,800,100,105,'white',false);assert.equal(lines,20);console.log('hero effects passed');

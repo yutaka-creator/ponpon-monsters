@@ -1,0 +1,2 @@
+/* Restrict gesture suppression to gameplay controls, not reading or camera. */
+[data-key],[data-race],[data-iv],#iv-canvas,#arena {touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;}

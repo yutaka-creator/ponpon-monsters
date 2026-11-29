@@ -1,3 +1,4 @@
+import {variedCourse} from './golf-layouts.js?v=115407';
 // 座標は640×440。障害物・池・砂場は [x,y,width,height]。
 const original=[
  {name:'森の練習場',par:2,start:[75,220],hole:[565,220],walls:[],water:[],sand:[[300,310,100,75]]},
@@ -1452,4 +1453,4 @@ const tour=[
   ]
  }
 ];
-export const courses=tour.map((c,i)=>i<3?{...c,...original[i]}:{...c,walls:c.walls.map(([x,y,w,h])=>[x,y===0?0:y+25,w,Math.max(25,h-25)]),water:c.water.map(([x,y,w,h])=>[x+8,y+8,w-16,h-16])});
+export const courses=tour.map((c,i)=>i<3?{...c,...original[i]}:{...c,walls:c.walls.map(([x,y,w,h])=>[x,y===0?0:y+25,w,Math.max(25,h-25)]),water:c.water.map(([x,y,w,h])=>[x+8,y+8,w-16,h-16])}).map(variedCourse);

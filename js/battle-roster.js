@@ -9,5 +9,7 @@ const rows=[
 ['うーぱーるーぱー','スピード',280,480,9,15,25,2,12,'癒やされる！','のんびり光線！','ひと休みしよう！'],
 ['かずじぃ','ガード',180,380,11,22,28,1,16,'頼もしいのう！','お茶の間ビーム！','お茶でも飲もうか。'],
 ['こぺ','バランス',220,420,10,18,28,2,12,'素敵だね！','褒め動拳！','負けないもん！']];
-export const ROSTER=rows.map(([name,type,speed,jump,power,throwPower,specialPower,guardDamage,counterPower,word,special,win],id)=>({id,name,type,speed,jump,power,throwPower,specialPower,guardDamage,counterPower,word,special,win}));
+// Reach, recovery, praise meter gain, and signature normal attack.
+const normals=[[90,.72,19,'お上品ですわ！'],[105,.70,17,'未来も素敵！'],[125,.82,15,'虹色の魅力！'],[100,.55,15,'世界一素敵！'],[85,.45,15,'笑顔が最高！'],[75,.60,20,'優しいね！'],[95,.68,19,'さすがです！'],[80,.38,12,'癒やされる！'],[95,.78,20,'頼もしいのう！'],[100,.65,15,'素敵だね！']];
+export const ROSTER=rows.map(([name,type,speed,jump,power,throwPower,specialPower,guardDamage,counterPower,word,special,win],id)=>({id,name,type,speed,jump,power,throwPower,specialPower,guardDamage,counterPower,word,special,win,normalRange:normals[id][0],normalCooldown:normals[id][1],normalMeter:normals[id][2],normalName:normals[id][3]}));
 export const fighterProfile=id=>ROSTER[id]||ROSTER[9];

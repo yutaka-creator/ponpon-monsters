@@ -6,6 +6,7 @@ export function flushPending(){for(const [k,v] of pending){try{localStorage.setI
 
 export function setOwner(id){owner=id||'';}
 const path=k=>owner?`${k}.user.${owner}`:k;
+export const deviceBackupPath=()=>path('ponpon.device.rollback.v1');
 const backupPath=()=>path('ponpon-catcher.backup.v1');
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 export function validate(data){if(!object(data)||!keys.some(k=>Object.hasOwn(data,k)))throw Error('記録の形式が正しくありません。');for(const [i,k] of keys.entries()){const v=data[k];if(!Object.hasOwn(data,k)||v===null)continue;if([0,1,4].includes(i)?!Array.isArray(v):!object(v))throw Error('記録の形式が正しくありません。');}return data;}

@@ -1,0 +1,2 @@
+// Keep keyboard and touch sources independent, including duplicate jump buttons.
+export function createInput(keys){const sources=new Map();function sync(){for(const k of Object.keys(keys))keys[k]=false;for(const k of sources.values())keys[k]=true;}return {press(id,key){sources.set(id,key);sync();},release(id){sources.delete(id);sync();},clear(){sources.clear();sync();},held(key){return [...sources.values()].includes(key);}};}

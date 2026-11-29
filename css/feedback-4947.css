@@ -1,0 +1,1 @@
+#game #rhythm{position:absolute;z-index:12;left:50%;transform:translateX(-50%);width:min(90%,340px);bottom:105px;margin:0;padding:6px;pointer-events:none}#game{position:relative}#game #beat-result{min-height:1.3em;white-space:nowrap;font-size:11px}#game #rhythm .beat-track{margin:4px}#game #rhythm .beat-slots{margin:2px} .tap-start-ready{cursor:pointer;touch-action:manipulation}

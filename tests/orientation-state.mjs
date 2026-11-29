@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {bindOrientation} from '../js/orientation-state.js?v=115407';
+const q=new EventTarget();q.matches=true;const w=new EventTarget();w.matchMedia=()=>q;const changes=[];const o=bindOrientation(w,v=>changes.push(v));assert.equal(o.landscape,true);q.matches=false;q.dispatchEvent(new Event('change'));assert.equal(o.landscape,false);w.dispatchEvent(new Event('resize'));assert.deepEqual(changes,[false]);q.matches=true;w.dispatchEvent(new Event('resize'));assert.equal(o.landscape,true);assert.deepEqual(changes,[false,true]);o.dispose();q.matches=false;q.dispatchEvent(new Event('change'));assert.equal(o.landscape,true);console.log('orientation transitions passed');
