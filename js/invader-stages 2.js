@@ -1,0 +1,1 @@
+export function stageFor(w){const tier=w<=10?0:w<=30?1:w<=60?2:w<=90?3:4;return {name:['イージー','ノーマル','ハード','エキスパート','地獄級'][tier],rows:w<=10?3:3+(w%3===0?1:0),cols:w<=10?6:5+w%2,speed:25+Math.min(w,10)*9+Math.max(0,w-10)*.35,fire:Math.max(.30,1.35-Math.min(w,10)*.15-Math.max(0,w-10)*.001)+(w<=2?.25:0),formation:w<=10?0:w%3};}
