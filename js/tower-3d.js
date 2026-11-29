@@ -1,8 +1,8 @@
-import {renderBudget,renderGate} from './render-budget.js?v=115407';
-import {HANDLE_OFFSET} from './tower-input.js?v=115407';
+import {renderBudget,renderGate} from './render-budget.js?v=115700';
+import {HANDLE_OFFSET} from './tower-input.js?v=115700';
 import * as T from 'three';
-import {W,H} from './tower-physics.js?v=115407';
-import {TYPES} from './tower-blocks.js?v=115407';
+import {W,H} from './tower-physics.js?v=115700';
+import {TYPES} from './tower-blocks.js?v=115700';
 export function createTower3D(){
  const budget=renderBudget(matchMedia("(pointer: coarse)").matches,devicePixelRatio);const renderer=new T.WebGLRenderer({alpha:false,antialias:budget.antialias,powerPreference:"low-power"});renderer.setPixelRatio(budget.ratio);renderer.setSize(W,H,false);
  const scene=new T.Scene(), camera=new T.OrthographicCamera(0,W,H,0,1,1500);camera.position.set(0,0,600);camera.lookAt(0,0,0);

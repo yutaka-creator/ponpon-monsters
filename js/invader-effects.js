@@ -1,4 +1,4 @@
-import {sfx} from './common-sound.js?v=115407';
+import {sfx} from './common-sound.js?v=115700';
 export function effects(){return {particles:[],combo:0,timer:0,cue:'',cueTime:0};}
 export function cue(f,text,time=1.5){f.cue=text;f.cueTime=time;}
 export function burst(f,x,y,color='#f9c56d'){f.combo++;f.timer=1.8;for(let i=0;i<16;i++){const a=i*Math.PI/8;f.particles.push({x,y,vx:Math.cos(a)*80,vy:Math.sin(a)*80,life:.55,color});}if(f.particles.length>240)f.particles.splice(0,f.particles.length-240);}

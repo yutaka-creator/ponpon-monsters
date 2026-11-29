@@ -1,5 +1,5 @@
-## Ver.1.1.54.7 — 総合品質チェック
-- カメラの非同期撮影停止処理と看板ゲーム進捗の異常値対策。詳細は QA-1.1.54.7.md。
+## Ver.1.1.57.0 — 総合品質チェック
+- カメラの非同期撮影停止処理と看板ゲーム進捗の異常値対策。詳細は QA-1.1.57.0.md。
 
 ## Ver.1.1.46.0 — UIリニューアル完成候補
 - ホーム、ゲーム一覧、探偵、図鑑、マイルーム、スマホ向けUIを統合。
@@ -178,9 +178,9 @@ Sequential reel stops, reach message, jackpot border/confetti and chord, cumulat
 - Detective compact viewport, independently scrollable dialogue and investigation, named evidence entries.
 - Device testing pending.
 
-## 1.1.54.7
+## 1.1.57.0
 - CPU: 10 character-specific tactical profiles, advanced moves at higher difficulty, no multiplayer.
 - 19 battle test files and release audit passed; device testing pending.
 
-## 1.1.54.7
+## 1.1.57.0
 - Battle input, practice continuity and compact landscape QA fixes.

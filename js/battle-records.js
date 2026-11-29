@@ -1,4 +1,4 @@
-import {EXTRA_TITLES} from "./battle-achievements.js?v=115407";
+import {EXTRA_TITLES} from "./battle-achievements.js?v=115700";
 export const TITLES=[['first','はじめての褒め合い'],['special','褒め動拳マスター'],['counter','褒め返しの達人'],['combo','褒め言葉の連鎖'],['arcade','褒め上手マスター'],['self','自分も大切に'],['hell','褒め言葉の伝説'],['all','ポンポン愛好家'],...EXTRA_TITLES];
 export function loadRecords(storage){let r={titles:[],clears:[],wins:0,guards:0,comeback:false};try{const saved=JSON.parse(storage.getItem('ponpon-battle-records')||'null');if(saved){for(const k of ["wins","guards"])r[k]=Number.isSafeInteger(saved[k])&&saved[k]>=0?saved[k]:0;r.comeback=saved.comeback===true;r.titles=TITLES.map(t=>t[0]).filter(k=>Array.isArray(saved.titles)&&saved.titles.includes(k));r.clears=Array.from({length:10},(_,i)=>i).filter(i=>Array.isArray(saved.clears)&&saved.clears.includes(i));}for(let i=0;i<10;i++)if(storage.getItem('ponpon-battle-clear-'+i)==='1'&&!r.clears.includes(i))r.clears.push(i);}catch{}if(r.clears.length){unlock(r,'arcade');unlock(r,'self');}if(r.clears.length===10)unlock(r,'all');return r;}
 function unlock(r,k){if(!r.titles.includes(k))r.titles.push(k);}

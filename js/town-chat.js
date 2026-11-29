@@ -1,5 +1,5 @@
-import {requests} from './town-events.js?v=115407';
-import {voices} from './character-voices.js?v=115407';
+import {requests} from './town-events.js?v=115700';
+import {voices} from './character-voices.js?v=115700';
 export const distance=(x,y,r)=>Math.abs(x-r.x)+Math.abs(y-r.y);
 export function questMark(id,events,found){const q=requests.find(q=>q.resident===id);if(!q||events.done.includes(q.id))return '';return !events.accepted.includes(q.id)||found.includes(q.item)?'！':'…';}
 export function greeting(id,period){return voices[id]?.[({morning:0,day:1,evening:2,night:3})[period]??1]||'こんにちは！';}

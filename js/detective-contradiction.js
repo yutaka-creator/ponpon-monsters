@@ -1,3 +1,3 @@
-import {challengeIndex,followupList,characterSpeech} from './detective-model.js?v=115407';
+import {challengeIndex,followupList,characterSpeech} from './detective-model.js?v=115700';
 export function comparison(c,seen,person,proof){const p=c.suspects.find(x=>x.id===person&&seen.includes(x.id)),e=c.clues.find(x=>x.id===proof&&seen.includes(x.id));return {statement:p?(characterSpeech(p)||p.text):'',evidence:e?.text||'',ready:!!(p&&e)};}
 export function contradiction(c,seen,person,proof,challenged=[]){if(!comparison(c,seen,person,proof).ready)return {status:'incomplete'};const index=challengeIndex(c,seen,person,proof);if(index<0)return {status:'retry'};return {status:challenged.includes(index)?'known':'new',index,reply:followupList(c)[index].reply};}

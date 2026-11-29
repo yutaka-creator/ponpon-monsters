@@ -1,4 +1,4 @@
-import {makeReport,formatReport,screens} from './feedback-data.js?v=115407';
+import {makeReport,formatReport,screens} from './feedback-data.js?v=115700';
 const events=[],started=performance.now();
 const screen=()=>document.body?.dataset.screen||'welcome';
 function log(type){events.push({type,screen:screen(),seconds:(performance.now()-started)/1000});if(events.length>20)events.shift();}

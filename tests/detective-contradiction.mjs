@@ -1,4 +1,4 @@
 import assert from 'node:assert/strict';
-import {cases,followupList} from '../js/detective-model.js?v=115407';
-import {comparison,contradiction} from '../js/detective-contradiction.js?v=115407';
+import {cases,followupList} from '../js/detective-model.js?v=115700';
+import {comparison,contradiction} from '../js/detective-contradiction.js?v=115700';
 let n=0;for(const c of cases){const seen=[...c.suspects,...c.clues].map(x=>x.id);for(const [i,f] of followupList(c).entries()){assert(comparison(c,seen,f.person,f.proof).ready);assert.equal(contradiction(c,seen,f.person,f.proof).index,i);assert.equal(contradiction(c,seen,f.person,f.proof,[i]).status,'known');assert.equal(contradiction(c,[],f.person,f.proof).status,'incomplete');n++;}for(const p of c.suspects)for(const e of c.clues)if(!followupList(c).some(f=>f.person===p.id&&f.proof===e.id))assert.equal(contradiction(c,seen,p.id,e.id).status,'retry');}console.log(`${cases.length} cases, ${n} followups passed`);

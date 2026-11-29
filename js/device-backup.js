@@ -1,4 +1,4 @@
-import {snapshot,restore,flushPending,validate,deviceBackupPath} from './save-store.js?v=115407';
+import {snapshot,restore,flushPending,validate,deviceBackupPath} from './save-store.js?v=115700';
 // Device-wide records are deliberately separate from account-scoped cloud saves.
 const extra=['ponpon.detective.choices.v1','ponpon.detective.drafts.v1','ponpon.detective.notes.v1','ponpon-battle-records','ponpon-battle-challenges','ponpon-battle-dojo','ponpon.scoop.best.v1','ponpon.tube.stage.v1','ponpon.pachinko.best.v1','ponpon.phone.style.v1','ponpon.audio.v1','ponpon.motion.reduce.v1','ponpon.phone.layout.v1','ponpon.phone.detective.read.v1','ponpon.news.v1','ponpon.talk.v1',...Array.from({length:10},(_,i)=>['ponpon-battle-clear-','ponpon-arcade-progress-','ponpon-survival-best-'].map(p=>p+i)).flat()];
 export function exportDevice(){if(!flushPending())throw Error('未保存の記録があります。');return {format:'ponpon-device',version:1,createdAt:new Date().toISOString(),records:snapshot(),device:Object.fromEntries(extra.map(k=>[k,localStorage.getItem(k)]))};}

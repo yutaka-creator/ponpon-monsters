@@ -1,2 +1,2 @@
-import assert from 'node:assert/strict';import {createMatch,recordRound,roundLabel} from '../js/battle-match.js?v=115407';
+import assert from 'node:assert/strict';import {createMatch,recordRound,roundLabel} from '../js/battle-match.js?v=115700';
 let m=createMatch();recordRound(m,0);assert.equal(m.done,false);recordRound(m,0);assert.equal(m.winner,0);assert.equal(m.done,true);recordRound(m,1);assert.deepEqual(m.wins,[2,0]);m=createMatch();recordRound(m,0);recordRound(m,1);assert.equal(roundLabel(m),'FINAL ROUND');recordRound(m,1);assert.equal(m.winner,1);m=createMatch();recordRound(m,'draw');recordRound(m,0);recordRound(m,1);assert.equal(m.winner,'draw');console.log('match: 7 assertions passed');

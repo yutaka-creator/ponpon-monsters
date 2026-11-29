@@ -1,7 +1,7 @@
-import {pairs} from './pair-data.js?v=115407';
-import {profiles} from './profiles.js?v=115407';
-import {read,write} from './save-store.js?v=115407';
-import {getCounts} from './collection.js?v=115407';
+import {pairs} from './pair-data.js?v=115700';
+import {profiles} from './profiles.js?v=115700';
+import {read,write} from './save-store.js?v=115700';
+import {getCounts} from './collection.js?v=115700';
 const key='ponpon-catcher.pairs.v1';
 const id=p=>p.ids.join('-');
 function records(){try{return JSON.parse(read(key))||{}}catch{return {}}}

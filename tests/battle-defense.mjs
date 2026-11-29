@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {createBattle,step} from '../js/battle-engine.js';
+for(const i of [0,1]){const s=createBattle();s.fighters[0].x=350;s.fighters[1].x=400;const tick=(a,b)=>step(s,i?[b,a]:[a,b],.05);tick({throw:true},{});assert.equal(s.fighters[1-i].blush,0);tick({},{throw:true});assert.equal(s.pendingThrows.length,0);assert.equal(s.fighters[1-i].blush,0);assert.equal(s.fighters[1-i].notice,'投げ抜け！');}
+const s=createBattle();s.words.push({owner:1,x:190,y:40,v:0,beam:true});step(s,[{guard:true},{}],.01);assert.equal(s.fighters[0].blush,0);assert.equal(s.fighters[0].notice,'ジャストガード！');console.log('defense OK');

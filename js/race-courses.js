@@ -1,4 +1,4 @@
-import {elevation,slope} from './race-terrain.js?v=115407';
+import {elevation,slope} from './race-terrain.js?v=115700';
 const specs=[['ポンポンの森',55,55,18,0x77a957,0x9bd8ef,0x53585b,0x376c42,'tree'],['かずじぃの昭和商店街',82,38,16,0xb7a48a,0xf3d6b4,0x656363,0xa45e42,'house'],['味カレー砂漠',85,60,20,0xd6ad62,0xffdfaa,0x98764e,0xc58b42,'rock'],['ユニコーンのお菓子王国',48,65,15,0xf0b9ce,0xf6d9ff,0x9c779f,0xff8eae,'candy'],['うーぱーるーぱー海岸',75,42,18,0xe7d29c,0x9ce3ee,0x647f8b,0x429a8b,'palm'],['未来のスソスソ宇宙道路',95,48,16,0x34334e,0x171d42,0x555b80,0x8a9ee8,'crystal']];
 specs.push(['雪のヘアピン',90,30,13,0xe4edf4,0xbad5ee,0x7894ad,0xffffff,'crystal'],['紅葉の連続カーブ',65,48,12,0xc8a15e,0xffd6a0,0x655b50,0xb95538,'tree'],['夜のネオン街',85,35,11,0x34334e,0x161c35,0x525574,0x9e65ef,'house'],['ポンポン王国決勝',92,45,10,0x98b879,0xbce5ff,0x62636c,0xe8bd73,'candy']);
 // Keep course IDs stable for existing records. Harmonics create distinct closed tracks.

@@ -51,3 +51,5 @@ body[data-screen=detective] #feedback-open{display:none!important}
 /* Keep investigation controls readable on narrow phones. */
 #detective .dt-choice-grid button,#detective .dt-note-card button,#detective .dt-contradiction button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
 #detective .dt-note-card,#detective .dt-choice-grid>*{min-width:0;overflow-wrap:anywhere}
+
+#detective #dt-guess-cards .dt-choice-grid button{position:relative;flex-wrap:wrap;min-height:58px;border:2px solid #b7c8d5;background:#fff;color:#344e60;padding:8px;text-align:left}#detective #dt-guess-cards .dt-choice-grid button[aria-pressed="true"]{border:3px solid #2877aa;background:#e5f2fc;color:#174d72;box-shadow:0 0 0 2px #b9d8ee}#detective .dt-selected-mark{display:block;width:100%;font-size:12px;font-weight:bold;color:#174d72}#detective #dt-guess-summary{white-space:normal;overflow-wrap:anywhere;padding:10px;background:#eaf3fa;border-radius:10px}

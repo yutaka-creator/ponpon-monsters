@@ -1,1 +1,47 @@
 #theater label{display:inline-block;margin:6px}#episode-search{max-width:100%;font:inherit;padding:8px}#episode-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:auto}#episode-panels .comic-panel{position:relative;display:flex;flex-direction:column;min-width:0;padding:12px;border:2px solid #403b32;border-radius:8px;background:linear-gradient(#fff4d9 0 76%,#d6b78d 76%);color:#403b32}#episode-panels .comic-panel>small{align-self:flex-start;font-weight:bold}#episode-panels .comic-panel p{background:white;border:1px solid #403b32;border-radius:14px;padding:12px;margin:4px 0;line-height:1.6;min-height:3em}#episode-panels .comic-cast{display:flex;align-items:end;justify-content:center;gap:4px;margin-top:auto}#episode-panels .comic-cast img{width:45%;height:110px;object-fit:contain;filter:drop-shadow(0 4px 3px #0002)}#episode-panels .comic-cast .comic-listener{transform:scale(.82)}.comic-actions{display:flex;gap:8px;justify-content:center;margin:12px 0}@media(max-width:600px){#episode-panels{grid-template-columns:minmax(0,1fr);max-width:360px}#episode-panels .comic-cast img{height:100px}}
+
+#episode-panels .comic-panel{border:1px solid #d9e6e8;border-radius:20px;background:linear-gradient(#f8fcff 0 78%,#e4efdf 78%);color:#425a65}#episode-panels .comic-panel p{border:1px solid #dce8ed;border-radius:20px;background:#fff;box-shadow:0 2px 6px #405a6510}#episode-panels .comic-cast img{width:40%;height:95px;filter:none}#episode-panels .comic-cast .comic-listener{transform:scale(.9)}.comic-actions button{min-height:44px}.comic-actions button:disabled{opacity:.4}
+
+/* Soft picture-book scenery, drawn with CSS; original character art retained. */
+#episode-panels .comic-panel{isolation:isolate;overflow:hidden;min-height:210px;padding:14px;background:radial-gradient(ellipse at 18% 78%,#fdf4d9 0 12%,transparent 13%),radial-gradient(ellipse at 83% 88%,#dcebd5 0 27%,transparent 28%),linear-gradient(180deg,#fffaf0 0%,#eaf5f5 68%,#e4edda 69%);border:1px solid #d8e4df;box-shadow:0 3px 12px #526b6110}
+#episode-panels .comic-panel:nth-child(2n){background:radial-gradient(ellipse at 80% 80%,#f9e7d4 0 20%,transparent 21%),linear-gradient(#fff5e8 0%,#f8f0e4 72%,#e7d9c6 73%)}
+#episode-panels .comic-panel>small{border-radius:50%;background:#fff9;padding:3px 9px;color:#60766e}#episode-panels .comic-panel p{font-size:1rem;line-height:1.65;min-height:0;padding:12px 14px;border-color:#e0e8df;color:#354d49}#episode-panels .comic-cast{padding-top:12px;min-height:100px}#episode-panels .comic-cast img{height:110px;max-width:46%;object-fit:contain;filter:drop-shadow(0 3px 2px #526b6118)}
+
+/* Photo-book cast: preserve original photo proportions and identify the speaker. */
+#episode-panels .comic-cast{gap:10px;align-items:flex-end;min-height:145px}
+#episode-panels .comic-character{flex:1 1 0;min-width:0;margin:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+#episode-panels .comic-character img{width:100%;max-width:160px;height:clamp(100px,28vw,150px);object-fit:contain;filter:drop-shadow(0 4px 3px #526b6120)}
+#episode-panels .comic-cast .comic-listener{transform:none}
+#episode-panels .comic-listener img{transform:scale(.88)}
+#episode-panels .comic-character figcaption{font-size:.75rem;line-height:1.35;overflow-wrap:anywhere;color:#425a65;padding:4px 7px;border-radius:12px;background:#ffffffd9}
+#episode-panels .comic-speaker figcaption{background:#e1edf3;font-weight:bold}
+#episode-panels .comic-character img[data-art="illustration"]{filter:none}
+
+/* Gentle static poses and decorative emotion marks; no facial manipulation. */
+#episode-panels .comic-character{position:relative;padding-top:22px}
+#episode-panels .comic-emotion{position:absolute;top:0;right:8%;z-index:1;min-width:26px;text-align:center;font-size:1.25rem;font-weight:bold;line-height:1.3;color:#557b88;background:#fffdf5;border-radius:50%;padding:2px 5px;pointer-events:none}
+#episode-panels [data-mood="happy"] img{transform:rotate(-4deg)}
+#episode-panels [data-mood="surprise"] img{transform:translateY(-5px)}
+#episode-panels [data-mood="question"] img{transform:rotate(5deg)}
+#episode-panels [data-mood="awkward"] img{transform:rotate(-3deg)}
+#episode-panels [data-mood="calm"] img{transform:rotate(3deg)}
+#episode-panels [data-mood="love"] .comic-emotion{color:#a95f79}
+@media(prefers-reduced-motion:reduce){#episode-panels .comic-speaker img{transform:none}}
+
+/* 56.3: readable sequential panels and dialogue on narrow screens. */
+#episode-panels{width:100%;max-width:760px;gap:16px;box-sizing:border-box;align-items:stretch}
+#episode-panels .comic-panel{box-sizing:border-box;padding:16px;gap:8px;min-width:0}
+#episode-panels .comic-panel p{display:flex;flex-direction:column;gap:6px;margin:0;padding:12px 14px;font-size:clamp(16px,4vw,19px);line-height:1.75;min-width:0;word-break:normal;overflow-wrap:anywhere;line-break:strict;text-align:start}
+#episode-panels .comic-dialogue-speaker{font-size:.85em;color:#365f77;line-height:1.45;overflow-wrap:anywhere}
+#episode-panels .comic-dialogue-text{display:block;min-width:0;white-space:normal}
+#episode-panels .comic-cast{padding-top:4px;gap:12px}
+#episode-panels .comic-character figcaption{font-size:13px;line-height:1.5;max-width:100%;box-sizing:border-box}
+#episode-panels .comic-speaker figcaption{outline:1px solid #8eafc2}
+#theater .comic-actions{flex-wrap:wrap;gap:8px}
+#theater .comic-actions button{flex:1 1 90px;min-width:0;min-height:44px;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+@media(max-width:600px){#episode-panels{grid-template-columns:minmax(0,1fr);max-width:100%;gap:14px}#episode-panels .comic-panel{padding:12px}#episode-panels .comic-panel p{font-size:17px}#episode-panels .comic-character img{height:clamp(90px,30vw,150px)}}
+
+/* Theater library */
+#episode-browser[hidden],#episode-picks button[hidden]{display:none!important}
+#episode-picks{display:grid;gap:8px;margin:12px 0}#episode-picks button{min-height:44px;text-align:left;white-space:normal;background:#e8f2f7;color:#35566b;border:1px solid #b8d3e0;border-radius:14px;padding:12px}
+#theater #episode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#theater #episode-list button{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left;align-items:stretch;padding:10px;background:#fffdf8;border:1px solid #d5e3e5;border-radius:14px}#theater #episode-list .episode-cover{display:flex;align-items:center;justify-content:center;height:88px;background:#eaf2e7;border-radius:10px;overflow:hidden}#theater #episode-list .episode-cover img{width:48%;height:80px;object-fit:contain}#theater #episode-list strong{font-size:15px;line-height:1.5}#theater #episode-list small{font-size:12px;line-height:1.5}#theater .episode-status{font-size:12px;color:#365f77;font-weight:bold}#theater #episode-list button:disabled{opacity:.7}#episode-reader #episode-back{min-height:44px;white-space:normal} @media(min-width:700px){#theater #episode-list{grid-template-columns:repeat(3,minmax(0,1fr))}}

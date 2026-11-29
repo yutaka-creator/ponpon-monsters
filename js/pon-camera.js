@@ -1,6 +1,6 @@
-import {frameLayout,paintPhoto} from './pon-camera-capture.js?v=115407';
-import {ROSTER} from './battle-roster.js?v=115407';
-import {initialPose,movePose,scalePose,nextFacing} from './pon-camera-model.js?v=115407';
+import {frameLayout,paintPhoto} from './pon-camera-capture.js?v=115700';
+import {ROSTER} from './battle-roster.js?v=115700';
+import {initialPose,movePose,scalePose,nextFacing} from './pon-camera-model.js?v=115700';
 const $=id=>document.getElementById(id),view=$('camera-view'),video=$('camera-video'),monster=$('camera-monster'),picker=$('camera-picker'),size=$('camera-size'),status=$('camera-status');
 let pose=initialPose(),facing='environment',stream=null,generation=0;const points=new Map();
 for(const r of ROSTER)picker.add(new Option(r.name,r.id));picker.value='9';

@@ -13,3 +13,17 @@ const rows=[
 const normals=[[90,.72,19,'お上品ですわ！'],[105,.70,17,'未来も素敵！'],[125,.82,15,'虹色の魅力！'],[100,.55,15,'世界一素敵！'],[85,.45,15,'笑顔が最高！'],[75,.60,20,'優しいね！'],[95,.68,19,'さすがです！'],[80,.38,12,'癒やされる！'],[95,.78,20,'頼もしいのう！'],[100,.65,15,'素敵だね！']];
 export const ROSTER=rows.map(([name,type,speed,jump,power,throwPower,specialPower,guardDamage,counterPower,word,special,win],id)=>({id,name,type,speed,jump,power,throwPower,specialPower,guardDamage,counterPower,word,special,win,normalRange:normals[id][0],normalCooldown:normals[id][1],normalMeter:normals[id][2],normalName:normals[id][3]}));
 export const fighterProfile=id=>ROSTER[id]||ROSTER[9];
+
+// Tactical traits: deliberately modest differences, shared by player and CPU.
+export const TACTICS=[
+ ['防御型','ガード耐久の消費が少ない',.75,1,1,1,1,1],
+ ['トリッキー型','フェイントの隙が短い',1,1,1,.65,1,1],
+ ['遠距離型','ビームでガードを削りやすい',1,1,1,1,1,1.25],
+ ['コンボ型','コンボ受付時間が長い',1,1,1,1,1,1],
+ ['速攻型','空振り後の隙が短い',1,1,1,1,.65,1],
+ ['投げ型','投げの届く距離が長い',1,1,1,1,1,1],
+ ['カウンター型','ジャストガード受付が長い',1,1,1,1,1,1],
+ ['回避型','バックステップが速い',1,1.2,1,1,1,1],
+ ['持久戦型','ガード耐久の回復が速い',1,1,1.35,1,1,1],
+ ['万能型','褒め飛ばしで距離を取りやすい',1,1,1,1,1,1]
+].map(([name,tip,guard,dodge,recovery,feint,whiff,beam],id)=>({name,tip,guard,dodge,recovery,feint,whiff,beam,throwRange:id===5?100:85,just:id===6?.22:.18,knock:id===9?380:330,combo:id===3?2:1.4}));

@@ -1,4 +1,4 @@
-# アプリ化前チェック Ver.1.1.54.7
+# アプリ化前チェック Ver.1.1.57.0
 - 既存アイコン180/192/512/1024pxを確認。ストア用デザイン・権利は別途確認。
 - Capacitor導入時は index.html, battle.html, about.html, privacy.html, terms.html, manifest.webmanifest, sw.js, assets/, css/, js/ を専用webDirへコピー。SQL・テスト・開発文書は含めない。外部依存はライセンス確認後に同梱を検討。
 - アプリID・公開名義・連絡先・保存期間・削除受付・素材利用許諾を確定するまで公開しない。

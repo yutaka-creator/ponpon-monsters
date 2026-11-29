@@ -1,6 +1,6 @@
-import {showResult,clearResult} from './common-result.js?v=115407';
-import {ENDINGS} from './battle-arcade.js?v=115407';
-import {ROSTER} from './battle-roster.js?v=115407';
+import {showResult,clearResult} from './common-result.js?v=115700';
+import {ENDINGS} from './battle-arcade.js?v=115700';
+import {ROSTER} from './battle-roster.js?v=115700';
 const lines=['あなたも素敵ですわ。今日は自分にもお茶を。','未来のぼくにも、ありがとう！','自分の色も、虹の一色なんだね。','ぼくも世界の大切な一員だね。','自分にもおかわりをあげよう！','自分宛ての手紙も書いてみよう。','自分への感謝も保存しました。','頑張ったぼくも、ひと休み。','わしにも一杯いれようかのう。','今日のぼくも、なかなか素敵じゃん！'];
 export function endingPages(id){const p=ROSTER[id];if(!p)throw new RangeError('fighter');return [{id,text:'10戦を終えた '+p.name+'。',title:'最後の勝負'},{id,text:ENDINGS[id],title:'その後の物語'},{id,text:lines[id],title:'自分への褒め言葉'},{id,text:'みんなを褒めるのも大切だけど、たまには自分のことも褒めてあげよう。',title:'ありがとう'},{id,text:'ポンポンモンスターズ ／ ウィーバー高石',title:'THE END'}];}
 export function mountEnding(dialog){let pages=[],index=0;const q=s=>dialog.querySelector(s);function render(){clearResult(dialog);const p=pages[index];q('h2').textContent=p.title;q('img').src=`assets/images/${p.id}-small.webp`;q('img').alt=ROSTER[p.id].name;q('p').textContent=p.text;q('output').textContent=`${index+1} / ${pages.length}`;q('[data-next]').textContent=index===pages.length-1?'終了':'次へ';}q('[data-next]').onclick=()=>{if(index+1===pages.length)dialog.close();else{index++;render();}};q('[data-skip]').onclick=()=>dialog.close();return id=>{pages=endingPages(id);index=0;render();showResult(dialog,"全10戦クリア！",{detail:"アーケード制覇"});dialog.showModal();};}

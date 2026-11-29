@@ -1,4 +1,4 @@
-import {LIMIT,gates,pegs,gateX,launch,step} from './pachinko-model.js?v=115407';
+import {LIMIT,gates,pegs,gateX,launch,step} from './pachinko-model.js?v=115700';
 const $=id=>document.getElementById(id),canvas=$('pachi-board'),ctx=canvas.getContext('2d');let balls=LIMIT,wins=0,b=null,t=0,last=0,frame=0,best=0;try{best=Number(localStorage.getItem('ponpon.pachinko.best.v1'))||0}catch{}
 function update(msg){$('pachi-score').textContent=`残り ${balls} 回　ゴール ${wins}　ベスト ${best}`;$('pachi-status').textContent=msg;$('pachi-fire').disabled=!!b||balls===0;}
 function draw(){

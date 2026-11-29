@@ -1,8 +1,8 @@
-import {gimmicksFor,applyGimmicks} from './fairway-gimmicks.js?v=115407';
-import {shotAbility} from './fairway-special.js?v=115407';
-import {powerFor} from './fairway-powers.js?v=115407';
-import {clubShot,recommendClub} from './fairway-clubs.js?v=115407';
-import {courses} from "./fairway-courses.js?v=115407";
+import {gimmicksFor,applyGimmicks} from './fairway-gimmicks.js?v=115700';
+import {shotAbility} from './fairway-special.js?v=115700';
+import {powerFor} from './fairway-powers.js?v=115700';
+import {clubShot,recommendClub} from './fairway-clubs.js?v=115700';
+import {courses} from "./fairway-courses.js?v=115700";
 export let course=courses[0];
 export const CUP={x:0,z:-82};
 export const wind={x:1.8,z:-.8};

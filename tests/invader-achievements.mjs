@@ -1,3 +1,3 @@
 import assert from 'node:assert/strict';
-import {normalizeRecord,updateRecord,earned} from '../js/invader-achievements.js?v=115407';
+import {normalizeRecord,updateRecord,earned} from '../js/invader-achievements.js?v=115700';
 let r=normalizeRecord();assert.equal(earned(r).length,0);r=updateRecord(r,{stage:100,won:true,id:3},true);assert.equal(earned(r).length,0);for(let i=0;i<100;i++)r=updateRecord(r,{special:true});for(let id=0;id<10;id++)r=updateRecord(r,{stage:100,won:true,id,survivor:true});assert.equal(earned(r).length,6);assert.equal(updateRecord(r,{won:true,id:3}).clears.length,10);assert.deepEqual(normalizeRecord(JSON.parse(JSON.stringify(r))),r);console.log('achievement tests passed');

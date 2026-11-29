@@ -1,10 +1,10 @@
-import {equip} from './invader-loadout.js?v=115407';
-import {specialFor,charge,activate,specialTick} from './invader-special.js?v=115407';
-import {stageFor,formationOffset} from './invader-stages.js?v=115407';
-import {MAX_WAVE,bossFor,bossMove,advancedShots,bossInterval} from './invader-bosses.js?v=115407';
-import {TYPES,enemy,typeFor,enemyShot,enemyMotion,enemyVolley} from './invader-enemies.js?v=115407';
-import {powerFor} from './invader-powers.js?v=115407';
-import {ITEMS,collect,shoot} from './invader-items.js?v=115407';
+import {equip} from './invader-loadout.js?v=115700';
+import {specialFor,charge,activate,specialTick} from './invader-special.js?v=115700';
+import {stageFor,formationOffset} from './invader-stages.js?v=115700';
+import {MAX_WAVE,bossFor,bossMove,advancedShots,bossInterval} from './invader-bosses.js?v=115700';
+import {TYPES,enemy,typeFor,enemyShot,enemyMotion,enemyVolley} from './invader-enemies.js?v=115700';
+import {powerFor} from './invader-powers.js?v=115700';
+import {ITEMS,collect,shoot} from './invader-items.js?v=115700';
 export const W=320,H=400;
 export function create(id=3,start=1,chips=[]){const ability=equip(powerFor(id),chips);const s={ability,special:specialFor(id),gauge:0,specialTime:0,specialPulse:0,x:160,hp:ability.hp,score:0,cleared:0,hits:0,combo:0,comboTime:0,maxCombo:0,rescueUsed:false,rescues:0,wave:Math.max(1,Math.min(MAX_WAVE,Math.floor(Number(start)||1))),shots:[],enemyShots:[],enemies:[],dir:1,cool:0,fire:1,inv:0,items:[],power:null,powerTime:0,shield:false,extraShield:false,helperTime:0,slowTime:0,magnetTime:0,over:false,won:false};spawn(s);if(ability.start)collect(s,ability.start);return s;}
 function spawn(s){s.enemies=[];s.items=[];s.dir=1;s.enemyShots=[];s.shots=[];s.fire=1;const boss=bossFor(s.wave);if(boss){s.enemies.push(boss);return;}const f=stageFor(s.wave);for(let r=0;r<f.rows;r++)for(let c=0;c<f.cols;c++){const [ox,oy]=formationOffset(f,r,c);s.enemies.push(enemy(typeFor(s.wave,r,c),160+(c-(f.cols-1)/2)*42+ox,45+r*34+oy));};}

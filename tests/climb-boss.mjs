@@ -1,2 +1,2 @@
-import assert from 'node:assert/strict';import {newRun,step} from '../js/climb-model.js?v=115407';
+import assert from 'node:assert/strict';import {newRun,step} from '../js/climb-model.js?v=115700';
 for(let hero=0;hero<10;hero++){const s=newRun(5,hero);s.floor=4;s.y=85;s.x=290;for(let i=0;i<150;i++){s.pots=[];step(s,{jump:i%50===0},.02);}assert.equal(s.boss,3);assert(!s.done);s.x=25;s.y=85;s.vy=0;s.jumpHeld=false;for(let i=0;i<300&&s.boss;i++){s.pots=[];step(s,{jump:i%60===0},.02);}assert.equal(s.boss,0);assert.equal(s.pots.length,0);for(let i=0;i<300;i++)step(s,{},.02);assert.equal(s.pots.length,0);s.x=290;step(s,{},.02);assert(s.done);}console.log('climb boss passed');
